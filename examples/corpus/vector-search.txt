@@ -1,0 +1,6 @@
+Vector search stores documents as dense numeric embeddings and finds the
+nearest neighbours of a query vector by cosine similarity or inner product.
+A flat index scans every vector, which is exact but linear in corpus size.
+Approximate indexes such as HNSW graphs or inverted file lists trade a
+small recall loss for much faster queries on large collections. Normalising
+vectors to unit length makes inner product equal to cosine similarity.

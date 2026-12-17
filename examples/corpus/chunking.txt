@@ -1,0 +1,5 @@
+Chunking splits long documents into passages small enough for retrieval and
+for a language model context window. Overlap between neighbouring chunks
+keeps sentences that cross a boundary findable. Chunk size is a trade-off:
+small chunks match queries precisely but lose context, large chunks keep
+context but dilute the match signal.

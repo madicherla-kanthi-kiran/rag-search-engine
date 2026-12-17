@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-search-engine"
+version = "0.2.0"
+description = "Hybrid TF-IDF and dense vector search with rank fusion, query cache, HTTP API and recall evaluation"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Madicherla Kanthi Kiran" }]
+keywords = ["search", "tfidf", "vector-search", "rank-fusion", "retrieval"]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+ragsearch = "ragsearch.cli:main"
+
+[tool.setuptools]
+packages = ["ragsearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

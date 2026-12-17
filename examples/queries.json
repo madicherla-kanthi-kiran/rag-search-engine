@@ -1,0 +1,7 @@
+[
+  {"query": "nearest neighbour cosine similarity embeddings", "relevant": ["vector-search.txt"]},
+  {"query": "rare terms sublinear term frequency", "relevant": ["tfidf.txt"]},
+  {"query": "combining ranked lists without score calibration", "relevant": ["rank-fusion.txt"]},
+  {"query": "overlap between passages context window", "relevant": ["chunking.txt"]},
+  {"query": "recall at k mean reciprocal rank labelled queries", "relevant": ["evaluation.txt"]}
+]
