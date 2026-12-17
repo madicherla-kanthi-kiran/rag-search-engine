@@ -13,4 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy pytest
-      - run: python -m pytest tests -q
+      - run: python -m pytest tests -v
+      - run: python scripts/benchmark.py
