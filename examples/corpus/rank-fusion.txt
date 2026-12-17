@@ -1,0 +1,5 @@
+Reciprocal rank fusion combines ranked lists from different retrievers
+without calibrating their scores. Each document earns one over sixty plus
+its rank in every list it appears in. Documents ranked highly by both a
+sparse and a dense retriever rise to the top. Rank fusion is robust when
+score scales differ wildly between systems.

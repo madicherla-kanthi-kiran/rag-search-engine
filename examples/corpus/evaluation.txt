@@ -1,0 +1,5 @@
+Recall at k measures the fraction of relevant documents that appear in the
+top k results. Mean reciprocal rank rewards putting the first relevant
+document as high as possible. Labelled query sets with known relevant
+documents let a team compare chunk sizes, fusion weights and embedding
+models with numbers instead of opinions.

@@ -1,0 +1,5 @@
+TF-IDF weights a term by how often it appears in a document and how rare it
+is across the corpus. Common words get low weight, distinctive words get
+high weight. Sublinear term frequency applies a logarithm so the tenth
+occurrence of a word counts far less than the first. Sparse TF-IDF retrieval
+is strong on exact names, error codes and rare technical terms.
