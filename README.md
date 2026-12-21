@@ -86,7 +86,7 @@ Recall looks small because each benchmark query has 250 relevant
 documents, so recall@10 is capped at 10/250 = 0.04 — and the engine
 hits that cap, with the first relevant document at rank 1 every time
 (MRR 1.0). On the small labelled example set in `examples/`, recall@1
-and MRR are both 1.0 across 5 queries. Tests: 32 passed.
+and MRR are both 1.0 across 5 queries. Tests: 46 passed.
 
 ## Trade-offs
 
@@ -125,7 +125,7 @@ ragsearch/cli.py      index / search / eval commands
 ragsearch/api.py      standard-library HTTP API (/health, /search, /index)
 ragsearch/cache.py    thread-safe LRU query cache with TTL
 ragsearch/evaluate.py labelled-query loading and evaluation reports
-tests/                41 tests: chunking, fusion, recall, cache, API, CLI
+tests/                46 tests: chunking, fusion, recall, cache, API, CLI
 scripts/benchmark.py  indexing + query throughput, topic evaluation
 examples/             5-document corpus and labelled queries
 docs/                 architecture and failure modes
@@ -137,6 +137,12 @@ No environment variables are read and there is no `.env` file to
 create. Chunk size, overlap, dense dimension, fusion mode and `k` are
 constructor or CLI arguments; the HTTP API binds `127.0.0.1:8000` by
 default (see [SECURITY.md](SECURITY.md) before exposing it).
+
+## Zero-cost mode
+
+Persistent disk query cache and offline extractive answers with
+citations — see [docs/FREE_TIER.md](docs/FREE_TIER.md). No embedding
+or LLM API is required.
 
 ## License
 

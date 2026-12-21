@@ -6,6 +6,7 @@ because the ``ragsearch.evaluate`` submodule would shadow it.
 """
 
 from .cache import QueryCache, cache_key
+from .free_tier import DiskQueryCache, extractive_answer
 from .metrics import (
     average_precision,
     evaluate_extended,
@@ -17,12 +18,14 @@ from .core import Chunk, Hit, SearchEngine, chunk_document, recall_at_k, tokeniz
 
 __all__ = [
     "Chunk",
+    "DiskQueryCache",
     "Hit",
     "QueryCache",
     "SearchEngine",
     "average_precision",
     "cache_key",
     "dedupe_by_document",
+    "extractive_answer",
     "evaluate_extended",
     "filter_by_score",
     "mmr_rerank",
