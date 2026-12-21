@@ -1,7 +1,5 @@
 # RAG Search Engine
 
-[![CI](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 Hybrid document search in pure Python + numpy: overlapping chunking,
 sparse TF-IDF retrieval, a dense vector index, reciprocal rank fusion,
 and recall@k evaluation with labelled queries.
@@ -42,15 +40,6 @@ mrr: 1.0
 ```
 
 ## Architecture
-
-```mermaid
-flowchart LR
-    Docs[Documents] --> Chunker --> TFIDF[TF-IDF index]
-    Chunker --> Dense[Dense hashed-vector index]
-    Query --> TFIDF & Dense --> Fusion[Reciprocal rank fusion] --> Hits
-    Labelled[Labelled queries] --> Eval[recall@k / MRR evaluation]
-    Hits --> Eval
-```
 
 ```text
 documents ──> chunker ──> chunks ──┬──> TF-IDF index (sparse, cosine)
@@ -135,7 +124,7 @@ ragsearch/cli.py      index / search / eval commands
 ragsearch/api.py      standard-library HTTP API (/health, /search, /index)
 ragsearch/cache.py    thread-safe LRU query cache with TTL
 ragsearch/evaluate.py labelled-query loading and evaluation reports
-tests/                32 tests: chunking, fusion, recall, cache, API, CLI
+tests/                41 tests: chunking, fusion, recall, cache, API, CLI
 scripts/benchmark.py  indexing + query throughput, topic evaluation
 examples/             5-document corpus and labelled queries
 docs/                 architecture and failure modes
