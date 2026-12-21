@@ -26,6 +26,10 @@ def load_queries(path: str | Path) -> list[tuple[str, set[str]]]:
     for item in raw:
         if not isinstance(item, dict) or "query" not in item or "relevant" not in item:
             raise ValueError("each query needs 'query' and 'relevant' fields")
+        if not isinstance(item["relevant"], list):
+            # A bare string would otherwise be read as one doc id per
+            # character and silently corrupt the evaluation.
+            raise ValueError("'relevant' must be a list of document ids")
         queries.append((str(item["query"]), {str(d) for d in item["relevant"]}))
     return queries
 

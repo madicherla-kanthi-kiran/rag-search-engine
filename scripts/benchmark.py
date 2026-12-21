@@ -12,7 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ragsearch.core import SearchEngine, evaluate
+from ragsearch import SearchEngine
+from ragsearch.core import evaluate  # not ragsearch.evaluate (the submodule)
 
 TOPICS = {
     "vector": "embedding cosine similarity nearest neighbour index recall hnsw graph",

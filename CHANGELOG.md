@@ -8,6 +8,28 @@ may change internals.
 
 ### Added
 
+- CI workflow (`.github/workflows/ci.yml`): tests on Python 3.10 and
+  3.12 plus a CLI smoke test, with least-privilege permissions,
+  per-ref concurrency cancellation and a job timeout.
+- `.gitignore` for caches, build output, generated `index.json` and
+  `.env`.
+- Edge-case tests for engine/search argument validation, re-indexing,
+  chunk offsets and malformed labelled-query files.
+
+### Fixed
+
+- `scripts/benchmark.py` imported `evaluate` from the package, which
+  resolves to the submodule instead of the scoring function; the
+  benchmark crashed after the search phase. It now imports from
+  `ragsearch.core`, with a regression test.
+- `SearchEngine` validates chunk size, overlap and dense dimension at
+  construction; `search()` validates `k`, fusion mode and `alpha`
+  before the empty-query shortcut, so bad calls fail loudly.
+- `load_queries` rejects a bare string for `relevant` instead of
+  reading it as one document id per character.
+
+### Added
+
 - HTTP API (`ragsearch/api.py`, standard library only): `/health`,
   `/search` (GET and POST), `/index`, `/stats`, with input validation
   and bounded request size.

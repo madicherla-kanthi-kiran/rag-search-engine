@@ -8,6 +8,15 @@ Built to be read as much as run. Every number below was measured with
 the included scripts on the development machine; rerun them to get
 numbers for yours.
 
+## Problem
+
+Keyword search misses paraphrases; vector search misses exact names,
+codes and rare terms. A retrieval layer for question answering needs
+both, plus a way to prove the ranking is good before it is trusted.
+This project is that layer at readable scale: hybrid retrieval with
+rank fusion, and labelled-query evaluation (recall@k, MRR) built in
+rather than bolted on.
+
 ## Quickstart
 
 ```bash
@@ -63,9 +72,11 @@ labelled queries ──> evaluate() ──> recall@1/3/5/10, MRR
 
 `python scripts/benchmark.py`, synthetic corpus of 8 topics:
 
+Measured 21 December 2026, Python 3.12, single machine:
+
 ```text
-indexed 2000 docs / 6000 chunks in 1.17s (1707 docs/s)
-400 hybrid searches in 2.04s (196 queries/s, 5.10 ms/query)
+indexed 2000 docs / 6000 chunks in 1.18s (1694 docs/s)
+400 hybrid searches in 0.86s (464 queries/s, 2.16 ms/query)
 evaluation on topic-labelled queries (250 relevant/query):
   recall@1 0.004, recall@3 0.012, recall@5 0.02, recall@10 0.04, mrr 1.0
 ```
@@ -74,7 +85,7 @@ Recall looks small because each benchmark query has 250 relevant
 documents, so recall@10 is capped at 10/250 = 0.04 — and the engine
 hits that cap, with the first relevant document at rank 1 every time
 (MRR 1.0). On the small labelled example set in `examples/`, recall@1
-and MRR are both 1.0 across 5 queries. Tests: 10 passed.
+and MRR are both 1.0 across 5 queries. Tests: 32 passed.
 
 ## Trade-offs
 
@@ -108,12 +119,23 @@ and MRR are both 1.0 across 5 queries. Tests: 10 passed.
 ## Layout
 
 ```text
-ragsearch/core.py    chunking, TF-IDF, dense index, fusion, evaluation
-ragsearch/cli.py     index / search / eval commands
-tests/               10 tests: chunking, fusion, recall, CLI end to end
-scripts/benchmark.py indexing + query throughput, topic evaluation
-examples/            5-document corpus and labelled queries
+ragsearch/core.py     chunking, TF-IDF, dense index, fusion, evaluation
+ragsearch/cli.py      index / search / eval commands
+ragsearch/api.py      standard-library HTTP API (/health, /search, /index)
+ragsearch/cache.py    thread-safe LRU query cache with TTL
+ragsearch/evaluate.py labelled-query loading and evaluation reports
+tests/                32 tests: chunking, fusion, recall, cache, API, CLI
+scripts/benchmark.py  indexing + query throughput, topic evaluation
+examples/             5-document corpus and labelled queries
+docs/                 architecture and failure modes
 ```
+
+## Configuration
+
+No environment variables are read and there is no `.env` file to
+create. Chunk size, overlap, dense dimension, fusion mode and `k` are
+constructor or CLI arguments; the HTTP API binds `127.0.0.1:8000` by
+default (see [SECURITY.md](SECURITY.md) before exposing it).
 
 ## License
 

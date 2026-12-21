@@ -199,6 +199,16 @@ class SearchEngine:
     sparse: TfidfIndex = field(default_factory=TfidfIndex)
     dense: DenseIndex = field(default_factory=lambda: DenseIndex(512))
 
+    def __post_init__(self) -> None:
+        # Validate here, not only inside chunk_document: a bad config
+        # should fail at construction, even before any document is seen.
+        if self.chunk_size <= 0:
+            raise ValueError("chunk_size must be positive")
+        if not 0 <= self.chunk_overlap < self.chunk_size:
+            raise ValueError("chunk_overlap must be smaller than chunk_size")
+        if self.dense_dim <= 0:
+            raise ValueError("dense_dim must be positive")
+
     def index(self, documents: dict[str, str]) -> int:
         """Index {doc_id: text}. Returns the number of chunks created."""
         self.chunks = []
@@ -217,6 +227,14 @@ class SearchEngine:
         self, query: str, k: int = 5, fusion: str = "rrf", alpha: float = 0.5
     ) -> list[Hit]:
         """Hybrid search. fusion='rrf' (rank fusion) or 'blend' (alpha*sparse)."""
+        # Validate arguments before the empty-query shortcut, so a bad
+        # call fails loudly instead of looking like "no results".
+        if k < 1:
+            raise ValueError("k must be at least 1")
+        if fusion not in {"rrf", "blend"}:
+            raise ValueError("fusion must be 'rrf' or 'blend'")
+        if not 0.0 <= alpha <= 1.0:
+            raise ValueError("alpha must be between 0 and 1")
         tokens = tokenize(query)
         if not tokens or not self.chunks:
             return []
@@ -237,9 +255,6 @@ class SearchEngine:
                 combined[idx] += alpha * score
             for idx, score in dense_hits:
                 combined[idx] += (1.0 - alpha) * score
-        else:
-            raise ValueError("fusion must be 'rrf' or 'blend'")
-
         ranked = sorted(combined.items(), key=lambda kv: -kv[1])[:k]
         return [
             Hit(
