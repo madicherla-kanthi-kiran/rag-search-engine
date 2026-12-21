@@ -1,5 +1,6 @@
 # RAG Search Engine
 
+[![CI](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 Hybrid document search in pure Python + numpy: overlapping chunking,
 sparse TF-IDF retrieval, a dense vector index, reciprocal rank fusion,
 and recall@k evaluation with labelled queries.
