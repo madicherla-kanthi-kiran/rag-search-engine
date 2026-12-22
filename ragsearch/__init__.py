@@ -6,6 +6,14 @@ because the ``ragsearch.evaluate`` submodule would shadow it.
 """
 
 from .cache import QueryCache, cache_key
+from .citations import (
+    CitationBuilder,
+    CitationCheck,
+    CitedAnswer,
+    ClaimAudit,
+    Source,
+    split_sentences,
+)
 from .free_tier import DiskQueryCache, extractive_answer
 from .metrics import (
     average_precision,
@@ -18,6 +26,12 @@ from .core import Chunk, Hit, SearchEngine, chunk_document, recall_at_k, tokeniz
 
 __all__ = [
     "Chunk",
+    "CitationBuilder",
+    "CitationCheck",
+    "CitedAnswer",
+    "ClaimAudit",
+    "Source",
+    "split_sentences",
     "DiskQueryCache",
     "Hit",
     "QueryCache",

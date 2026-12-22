@@ -1,6 +1,5 @@
 # RAG Search Engine
 
-[![CI](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/madicherla-kanthi-kiran/rag-search-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 Hybrid document search in pure Python + numpy: overlapping chunking,
 sparse TF-IDF retrieval, a dense vector index, reciprocal rank fusion,
 and recall@k evaluation with labelled queries.
@@ -86,7 +85,7 @@ Recall looks small because each benchmark query has 250 relevant
 documents, so recall@10 is capped at 10/250 = 0.04 — and the engine
 hits that cap, with the first relevant document at rank 1 every time
 (MRR 1.0). On the small labelled example set in `examples/`, recall@1
-and MRR are both 1.0 across 5 queries. Tests: 46 passed.
+and MRR are both 1.0 across 5 queries. Tests: 71 passed (full suite).
 
 ## Trade-offs
 
@@ -125,7 +124,9 @@ ragsearch/cli.py      index / search / eval commands
 ragsearch/api.py      standard-library HTTP API (/health, /search, /index)
 ragsearch/cache.py    thread-safe LRU query cache with TTL
 ragsearch/evaluate.py labelled-query loading and evaluation reports
-tests/                46 tests: chunking, fusion, recall, cache, API, CLI
+ragsearch/citations.py cited answers: [n] markers, claim audits, guards
+tests/                71 tests: chunking, fusion, recall, cache, API, CLI,
+                      citations, reranking, metrics, free-tier, deploy
 scripts/benchmark.py  indexing + query throughput, topic evaluation
 examples/             5-document corpus and labelled queries
 docs/                 architecture and failure modes
@@ -137,6 +138,17 @@ No environment variables are read and there is no `.env` file to
 create. Chunk size, overlap, dense dimension, fusion mode and `k` are
 constructor or CLI arguments; the HTTP API binds `127.0.0.1:8000` by
 default (see [SECURITY.md](SECURITY.md) before exposing it).
+
+## Cited answers
+
+`CitationBuilder.from_hits(engine.search(...))` turns hits into numbered
+sources; `build_answer(sentences)` attaches inline `[n]` markers and
+flags sentences no source supports — including invented numbers and
+negation flips that pass a pure word-overlap check. Each sentence gets
+an audit with coverage and reasons, answers export to JSON, and
+`verify(text)` checks markers in an existing answer. Support is
+lexical, not entailment; see [docs/CITATIONS.md](docs/CITATIONS.md).
+Demo: `python3 examples/cited_answer_demo.py`.
 
 ## Zero-cost mode
 

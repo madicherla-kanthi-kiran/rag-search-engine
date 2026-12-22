@@ -8,6 +8,13 @@ may change internals.
 
 ### Added
 
+- Cited answers (`ragsearch/citations.py`, docs/CITATIONS.md): numbered
+  sources with inline `[n]` markers, per-claim audits with coverage and
+  unsupported reasons, number and negation guards against invented
+  figures/flipped meaning, multi-source citation, `from_hits` search
+  integration, `verify()` for existing answers, JSON export and
+  Markdown rendering with escaped titles/encoded URLs. Offline,
+  standard library only.
 - CI workflow (`.github/workflows/ci.yml`): tests on Python 3.10 and
   3.12 plus a CLI smoke test, with least-privilege permissions,
   per-ref concurrency cancellation and a job timeout.
